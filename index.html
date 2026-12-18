@@ -1,82 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RADAR</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 20px;
-      background: #17243a;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    h1 { color: #38bdf8; }
-    button {
-      padding: 10px 16px;
-      border: 0;
-      border-radius: 8px;
-      cursor: pointer;
-      background: #38bdf8;
-      color: #071525;
-      font-weight: bold;
-    }
-    main { padding: 70px 20px; }
-    .card {
-      max-width: 550px;
-      margin: auto;
-      padding: 25px;
-      background: #1e293b;
-      border-radius: 15px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADAR</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #17243a;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1 { color: #38bdf8; }
+select, button {
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+main { padding: 70px 15px; }
+.card {
+  max-width: 550px;
+  margin: auto;
+  padding: 30px;
+  background: #1e293b;
+  border-radius: 15px;
+}
+button {
+  background: #38bdf8;
+  font-weight: bold;
+}
+</style>
 </head>
 <body>
 
 <header>
   <h2>RADAR</h2>
-  <button onclick="changeLanguage()" id="langBtn">
-    हिंदी
-  </button>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+    <option value="te">తెలుగు</option>
+  </select>
 </header>
 
 <main>
   <div class="card">
     <h1 id="title">Welcome to RADAR</h1>
-    <p id="description">
-      Your smart digital platform.
-    </p>
+    <p id="description">Your smart digital platform.</p>
     <button id="start">Get Started</button>
   </div>
 </main>
 
 <script>
-let language = "en";
+const translations = {
+  en: {
+    title: "Welcome to RADAR",
+    description: "Your smart digital platform.",
+    start: "Get Started"
+  },
+  hi: {
+    title: "RADAR में आपका स्वागत है",
+    description: "आपका स्मार्ट डिजिटल प्लेटफॉर्म।",
+    start: "शुरू करें"
+  },
+  te: {
+    title: "RADAR కు స్వాగతం",
+    description: "మీ స్మార్ట్ డిజిటల్ ప్లాట్‌ఫారమ్.",
+    start: "ప్రారంభించండి"
+  }
+};
 
 function changeLanguage() {
-  language = language === "en" ? "hi" : "en";
-
-  document.getElementById("title").innerText =
-    language === "en" ? "Welcome to RADAR" : "RADAR में आपका स्वागत है";
-
-  document.getElementById("description").innerText =
-    language === "en"
-      ? "Your smart digital platform."
-      : "आपका स्मार्ट डिजिटल प्लेटफॉर्म।";
-
-  document.getElementById("start").innerText =
-    language === "en" ? "Get Started" : "शुरू करें";
-
-  document.getElementById("langBtn").innerText =
-    language === "en" ? "हिंदी" : "English";
+  const lang = document.getElementById("language").value;
+  document.getElementById("title").innerText = translations[lang].title;
+  document.getElementById("description").innerText = translations[lang].description;
+  document.getElementById("start").innerText = translations[lang].start;
+  document.documentElement.lang = lang;
 }
 </script>
 
