@@ -1,0 +1,66 @@
+
+import whisper
+import os
+
+# Audio file
+audio = r"C:\Users\navat\Downloads\tellaudio.ogg"
+
+if not os.path.exists(audio):
+    print("Audio file not found!")
+    raise SystemExit
+
+print("Loading Whisper model...")
+
+# Base model is suitable for an initial CPU test.
+model = whisper.load_model("base")
+
+print("Model loaded!")
+print("\nStarting language detection...\n")
+
+# First pass: automatically detect language
+auto_result = model.transcribe(
+    audio,
+    task="transcribe",
+    fp16=False,
+    language=None,
+    temperature=0,
+    condition_on_previous_text=False
+)
+
+detected_language = auto_result["language"]
+
+language_names = {
+    "te": "Telugu",
+    "hi": "Hindi",
+    "en": "English"
+}
+
+print("Detected language:", detected_language)
+print(
+    "Language name:",
+    language_names.get(detected_language, "Unsupported")
+)
+
+if detected_language not in language_names:
+    print("This language is not supported.")
+    raise SystemExit
+
+# Second pass: specifically retry Telugu
+if detected_language == "te":
+    print("\nRetrying with Telugu language selected...")
+
+    result = model.transcribe(
+        audio,
+        task="transcribe",
+        fp16=False,
+        language="te",
+        temperature=0,
+        condition_on_previous_text=False
+    )
+else:
+    result = auto_result
+
+print("\nRecognized speech:")
+print(result["text"].strip())
+
+print("\nTranscription completed!")
