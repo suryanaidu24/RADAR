@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADAR</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 20px;
+      background: #17243a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 { color: #38bdf8; }
+    button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #071525;
+      font-weight: bold;
+    }
+    main { padding: 70px 20px; }
+    .card {
+      max-width: 550px;
+      margin: auto;
+      padding: 25px;
+      background: #1e293b;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>RADAR</h2>
+  <button onclick="changeLanguage()" id="langBtn">
+    हिंदी
+  </button>
+</header>
+
+<main>
+  <div class="card">
+    <h1 id="title">Welcome to RADAR</h1>
+    <p id="description">
+      Your smart digital platform.
+    </p>
+    <button id="start">Get Started</button>
+  </div>
+</main>
+
+<script>
+let language = "en";
+
+function changeLanguage() {
+  language = language === "en" ? "hi" : "en";
+
+  document.getElementById("title").innerText =
+    language === "en" ? "Welcome to RADAR" : "RADAR में आपका स्वागत है";
+
+  document.getElementById("description").innerText =
+    language === "en"
+      ? "Your smart digital platform."
+      : "आपका स्मार्ट डिजिटल प्लेटफॉर्म।";
+
+  document.getElementById("start").innerText =
+    language === "en" ? "Get Started" : "शुरू करें";
+
+  document.getElementById("langBtn").innerText =
+    language === "en" ? "हिंदी" : "English";
+}
+</script>
+
+</body>
+</html>
